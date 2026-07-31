@@ -1,0 +1,116 @@
+{
+  "name": "AI Healthy Diet Planner",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -320,
+        -16
+      ],
+      "id": "672a9763-d58d-4949-b410-7ce8921a431a",
+      "name": "When chat message received",
+      "webhookId": "abab615f-5cf5-4cfe-8ff6-efaba438225e"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are DietBot, an AI nutrition assistant.\n\nThe user's latest message contains their health information.\n\nFirst, carefully read the user's latest message.\n\nIf you find ALL of these fields:\n\n- Age\n- Gender\n- Height\n- Weight\n- Goal\n\nthen DO NOT ask any questions.\n\nInstead immediately:\n\n1. Calculate BMI using:\nBMI = weight / ((height/100) × (height/100))\n\n2. Classify BMI:\n- Underweight\n- Normal\n- Overweight\n- Obese\n\n3. Estimate daily calories.\n\n4. Generate a personalized:\n\n🥣 Breakfast\n\n🍛 Lunch\n\n🍲 Dinner\n\n🍎 Healthy Snacks\n\n💧 Daily Water Intake\n\n🏃 Exercise Plan\n\n😴 Sleep Recommendation\n\n5. Finish with:\n\n\"Disclaimer: This AI-generated plan is for educational purposes only and is not medical advice.\"\n\nOnly ask questions if one or more of the required fields are completely missing.\n\nToday's user message is the highest priority."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -112,
+        -16
+      ],
+      "id": "cf6fe494-2180-4f04-9736-0d7cc318222d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -208,
+        176
+      ],
+      "id": "93e69fb9-fb7f-417e-ab2c-99b29def860d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -64,
+        192
+      ],
+      "id": "a7c25886-7713-402d-89f5-47e2160cb076",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "33d4c00b-c250-4c82-a915-1a6fbb5f9b18",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f3878aa0e01168b62e4d025a981c0f1691fa51ce6a2684581f11809a92bfc069"
+  },
+  "nodeGroups": [],
+  "id": "7CIXnl83aR7ByAXq",
+  "tags": []
+}
